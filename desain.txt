@@ -1,0 +1,98 @@
+# Desain Aplikasi Toko Online — (Bootstrap, PHP & MySQL) — *Mockup UI saja*
+
+**Lokasi proyek (sesuai permintaan):**
+`D:\\XAMPP\\htdocs\\onlineshop`
+
+**Folder aset gambar:**
+`D:\\XAMPP\\htdocs\\onlineshop\\assets\\img`
+
+**Nama file gambar produk (disediakan):**
+
+* `img_1.jpg` — Produk 1
+* `img_2.jpg` — Produk 2
+* `img_3.jpg` — Produk 3
+* `img_4.jpg` — Produk 4
+* `img_5.jpg` — Produk 5
+
+---
+
+## Ringkasan (apa yang saya buat ulang)
+
+Saya sudah **meng-generate ulang** desain tampilan (UI mockup) untuk aplikasi toko online. Ini adalah *desain statis* (HTML + Bootstrap + penjelasan struktur) — **tanpa kode backend** — sehingga Anda bisa langsung pakai sebagai mockup dan nanti memasang PHP/MySQL sesuai kebutuhan.
+
+Desain mencakup halaman lengkap berikut:
+
+* **Home / Catalog** — daftar produk, pencarian, filtering UI, quick-view, tombol Lihat & Tambah ke Keranjang
+* **Product Detail** — galeri gambar (klik untuk fullscreen modal), harga, variasi, stok, deskripsi, tombol `Tambah ke Keranjang` & `Beli Sekarang`
+* **Cart (Keranjang)** — ringkasan item, jumlah, subtotal, CTA checkout (jika belum login -> redirect ke register)
+* **Register (Daftar)** — form pendaftaran lengkap (nama, username, email, no HP, password, alamat lengkap dengan provinsi/kota/kecamatan/kode pos, label alamat, syarat)
+* **Login** — login sederhana (username/email/HP + password)
+* **Admin Dashboard (view-only mockup)** — tab Pengguna / Produk / Pesanan / Statistik ringkas (UI untuk cek data dari DB)
+* **Komponen bersama** — navbar responsif, footer, modal gambar fullscreen, card produk, notifikasi kecil (toast)
+
+---
+
+## Struktur folder yang direkomendasikan
+
+```
+onlineshop/
+├── index.html            # Home / Catalog
+├── product.html          # Detail produk
+├── cart.html             # Keranjang
+├── register.html         # Form pendaftaran
+├── login.html            # Login
+├── admin.html            # Dashboard admin (UI mockup)
+├── assets/
+│   ├── css/
+│   │   └── custom.css
+│   ├── js/
+│   │   └── scripts.js    # opsional (placeholder behavior UI)
+│   └── img/
+│       ├── img_1.jpg
+│       ├── img_2.jpg
+│       ├── img_3.jpg
+│       ├── img_4.jpg
+│       └── img_5.jpg
+└── README.md
+```
+
+> Semua halaman menggunakan Bootstrap 5 (CDN). File HTML bersifat statis agar mudah dikonversi ke PHP (ganti konten statis dengan loop/variabel PHP saat implementasi DB).
+
+---
+
+## Perbaikan & fitur tambahan pada generate ulang ini
+
+1. **Desain lebih responsif**: grid produk yang adaptif (2 kolom di mobile, 3-4 di desktop). Card produk menjaga tinggi sama.
+2. **Quick-view** pada card (modal ringkas) untuk melihat ringkasan produk tanpa pindah halaman.
+3. **Gallery thumbnail** di halaman produk untuk ganti gambar besar.
+4. **Full-screen image viewer** menggunakan modal `modal-fullscreen` Bootstrap.
+5. **UX pendaftaran** menyerupai marketplace besar: alamat terstruktur + label alamat + checkbox syarat.
+6. **Admin mockup** menampilkan filter dan tombol aksi UI (mis. Ubah status pesanan) — hanya tampilan.
+7. **Placeholder hooks** pada markup (komentar `<!-- TODO: replace with PHP -->`) untuk memudahkan integrasi backend.
+
+---
+
+## Petunjuk singkat integrasi PHP/MySQL (catatan dalam desain)
+
+* Ganti bagian produk statis pada `index.html` dengan loop PHP yang mengambil dari tabel `products`.
+* Ganti detail di `product.html` agar membaca `$_GET['id']` dan mem-fetch data produk.
+* Pada `cart.html`, gunakan sesi (`$_SESSION['cart']`) untuk menyimpan item; jika belum login, arahkan ke `register.php`/`login.php`.
+* `admin.html` nanti diganti jadi `admin.php` dengan autentikasi dan query SELECT pada tabel `users`, `products`, `orders`.
+
+---
+
+## Desain singkat tiap halaman (template & catatan)
+
+* **index.html**: hero + search bar + grid produk. Setiap card punya `Lihat` (ke product.html?id=1), `Tambah Keranjang` (ke cart.html atau JS action). Sertakan `data-product-id` dan `<!-- TODO: replace with PHP loop -->`.
+
+* **product.html**: layout 2 kolom (gambar kiri, info kanan). Gallery thumbnail di bawah gambar utama. Tombol `Tambah Keranjang` dan `Beli Sekarang` menunjuk ke `cart.html` atau proses pembelian; but jika user belum login, CTA mengarah ke `register.html`.
+
+* **cart.html**: daftar item dengan kontrol jumlah (UI), subtotal, ringkasan ongkos kirim (placeholder). Tombol Checkout -> `register.html` jika belum login.
+
+* **register.html**: field lengkap seperti marketplace besar; sertakan checkbox setuju T\&C & link ke halaman Syarat.
+
+* **login.html**: login by username/email/phone + password, link ke register.
+
+* **admin.html**: tabbed interface (Pengguna / Produk / Pesanan). Tabel responsif; kolom penting: ID, Nama, Status, Total, Aksi.
+
+---
